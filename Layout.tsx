@@ -16,7 +16,7 @@ const Layout: React.FC<LayoutProps> = ({ activeTab, setActiveTab, onLogout, chil
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 max-w-md mx-auto shadow-2xl relative">
+    <div className="min-h-dvh w-full overflow-x-hidden bg-gray-50 relative">
       <header className="bg-white px-4 py-3 border-b flex justify-between items-center sticky top-0 z-10">
         <h1 className="text-lg font-bold text-orange-600 flex items-center gap-2">
           📋 CLI
@@ -26,52 +26,52 @@ const Layout: React.FC<LayoutProps> = ({ activeTab, setActiveTab, onLogout, chil
         </button>
       </header>
 
-      <main className="min-h-[calc(100vh-130px)]">{children}</main>
+      <main className="min-h-[calc(100dvh-64px)] pb-[calc(6rem+env(safe-area-inset-bottom))]">{children}</main>
 
-      <nav className="fixed bottom-0 w-full max-w-md bg-white border-t border-gray-200 flex justify-around py-3 pb-safe z-20 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+      <nav className="fixed inset-x-0 bottom-0 w-full bg-white/95 backdrop-blur border-t border-gray-200 flex justify-around px-1 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] z-20 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
         <button
           onClick={() => setActiveTab('calendar')}
-          className={`flex flex-col items-center gap-1 w-1/5 ${
+          className={`flex min-w-0 flex-1 flex-col items-center gap-1 px-0.5 ${
             activeTab === 'calendar' ? 'text-orange-600' : 'text-gray-400 hover:text-gray-600'
           }`}
         >
           <CalendarIcon size={22} strokeWidth={activeTab === 'calendar' ? 2.5 : 2} />
-          <span className="text-xs font-medium">Calendario</span>
+          <span className="text-[10px] leading-3 font-medium">Calendario</span>
         </button>
 
         <button
           onClick={() => setActiveTab('shopping')}
-          className={`flex flex-col items-center gap-1 w-1/5 ${
+          className={`flex min-w-0 flex-1 flex-col items-center gap-1 px-0.5 ${
             activeTab === 'shopping' ? 'text-orange-600' : 'text-gray-400 hover:text-gray-600'
           }`}
         >
           <ShoppingCart size={22} strokeWidth={activeTab === 'shopping' ? 2.5 : 2} />
-          <span className="text-xs font-medium">Compra</span>
+          <span className="text-[10px] leading-3 font-medium">Compra</span>
         </button>
 
         <button
           onClick={() => setActiveTab('inventory')}
-          className={`flex flex-col items-center gap-1 w-1/5 ${
+          className={`flex min-w-0 flex-1 flex-col items-center gap-1 px-0.5 ${
             activeTab === 'inventory' ? 'text-orange-600' : 'text-gray-400 hover:text-gray-600'
           }`}
         >
           <Archive size={22} strokeWidth={activeTab === 'inventory' ? 2.5 : 2} />
-          <span className="text-xs font-medium">Inventario</span>
+          <span className="text-[10px] leading-3 font-medium">Inventario</span>
         </button>
 
         <button
           onClick={() => setActiveTab('history')}
-          className={`flex flex-col items-center gap-1 w-1/5 ${
+          className={`flex min-w-0 flex-1 flex-col items-center gap-1 px-0.5 ${
             activeTab === 'history' ? 'text-orange-600' : 'text-gray-400 hover:text-gray-600'
           }`}
         >
           <History size={22} strokeWidth={activeTab === 'history' ? 2.5 : 2} />
-          <span className="text-xs font-medium">Historial</span>
+          <span className="text-[10px] leading-3 font-medium">Historial</span>
         </button>
 
-        <button onClick={() => setActiveTab('meals')} className={`flex flex-col items-center gap-1 w-1/5 ${activeTab === 'meals' ? 'text-orange-600' : 'text-gray-400 hover:text-gray-600'}`}>
+        <button onClick={() => setActiveTab('meals')} className={`flex min-w-0 flex-1 flex-col items-center gap-1 px-0.5 ${activeTab === 'meals' ? 'text-orange-600' : 'text-gray-400 hover:text-gray-600'}`}>
           <Utensils size={22} strokeWidth={activeTab === 'meals' ? 2.5 : 2} />
-          <span className="text-xs font-medium">Comidas</span>
+          <span className="text-[10px] leading-3 font-medium">Comidas</span>
         </button>
       </nav>
     </div>
