@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { mockDb } from '../services/mockDb';
+import { mockDb } from './mockDb';
 
 interface LoginProps {
   onLogin: () => void;

@@ -1,5 +1,5 @@
 import { addDays, addWeeks, differenceInCalendarWeeks, format, isValid, parseISO, startOfWeek } from "date-fns";
-import { InventoryItem, ManualMeal, Meal, MealType, ShoppingAutoExclusion, ShoppingItem, User, WeeklyHistoryEntry, WeeklyMealSnapshot } from "../types";
+import { InventoryItem, ManualMeal, Meal, MealType, ShoppingAutoExclusion, ShoppingItem, User, WeeklyHistoryEntry, WeeklyMealSnapshot } from "./types";
 
 // Keys for localStorage
 const MEALS_KEY = 'planifia_meals';

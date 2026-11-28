@@ -1,5 +1,5 @@
 import { GoogleGenAI, Type } from "@google/genai";
-import { CRITICAL_DICTIONARY } from "../types";
+import { CRITICAL_DICTIONARY } from "./types";
 
 // Helper to normalize strings for comparison
 const normalize = (str: string) => str.trim().toLowerCase();

@@ -1,7 +1,7 @@
 import { format, isSameWeek, parseISO, startOfWeek } from 'date-fns';
 import { getIngredientsForDish } from './geminiService';
 import { mockDb } from './mockDb';
-import { Meal, MealType, ShoppingItem } from '../types';
+import { Meal, MealType, ShoppingItem } from './types';
 
 const normalizeText = (value: string) =>
   value

@@ -2,8 +2,8 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { addDays, differenceInCalendarWeeks, format, parseISO, startOfWeek } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { History as HistoryIcon, Loader2, RotateCcw, ChevronLeft, Pin, PinOff } from 'lucide-react';
-import { mockDb } from '../services/mockDb';
-import { MealType, WeeklyHistoryEntry } from '../types';
+import { mockDb } from './mockDb';
+import { MealType, WeeklyHistoryEntry } from './types';
 
 interface HistoryProps {
   userId: string;

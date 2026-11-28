@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Loader2, Pin, Plus, Trash2, Utensils } from 'lucide-react';
-import { ManualMeal } from '../types';
-import { mockDb } from '../services/mockDb';
+import { ManualMeal } from './types';
+import { mockDb } from './mockDb';
 
 interface ManualMealsProps {
   userId: string;

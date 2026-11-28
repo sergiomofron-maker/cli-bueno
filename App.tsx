@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import Login from './components/Login';
-import Calendar from './components/Calendar';
-import ShoppingList from './components/ShoppingList';
-import Inventory from './components/Inventory';
-import History from './components/History';
-import ManualMeals from './components/ManualMeals';
-import Layout from './components/Layout';
-import { mockDb } from './services/mockDb';
+import Login from './Login';
+import Calendar from './Calendar';
+import ShoppingList from './ShoppingList';
+import Inventory from './Inventory';
+import History from './History';
+import ManualMeals from './ManualMeals';
+import Layout from './Layout';
+import { mockDb } from './mockDb';
 import { User } from './types';
 import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
 

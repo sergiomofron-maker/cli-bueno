@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { ShoppingItem } from '../types';
-import { mockDb } from '../services/mockDb';
+import { ShoppingItem } from './types';
+import { mockDb } from './mockDb';
 import { GripHorizontal, Plus, Trash2, ShoppingCart, Loader2, NotebookPen } from 'lucide-react';
 import { format, startOfWeek } from 'date-fns';
 

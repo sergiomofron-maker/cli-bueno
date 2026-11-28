@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
-import { Meal, MealType } from '../types';
-import { mockDb } from '../services/mockDb';
-import { syncWeeklyShoppingAndInventory } from '../services/planningSync';
+import { Meal, MealType } from './types';
+import { mockDb } from './mockDb';
+import { syncWeeklyShoppingAndInventory } from './planningSync';
 import { format, addDays, startOfWeek, isSameDay, isSameWeek } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { Loader2, Plus, Trash2, CalendarRange, RotateCcw, Check, X } from 'lucide-react';

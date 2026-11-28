@@ -1,6 +1,6 @@
 import React from 'react';
 import { Calendar as CalendarIcon, ShoppingCart, LogOut, Archive, History, Utensils } from 'lucide-react';
-import { mockDb } from '../services/mockDb';
+import { mockDb } from './mockDb';
 
 interface LayoutProps {
   activeTab: 'calendar' | 'shopping' | 'inventory' | 'history' | 'meals';

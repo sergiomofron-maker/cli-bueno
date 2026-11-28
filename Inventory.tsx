@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { mockDb } from '../services/mockDb';
-import { InventoryItem } from '../types';
+import { mockDb } from './mockDb';
+import { InventoryItem } from './types';
 import { Camera, Archive, Loader2, Plus, Trash2, Minus, X, Key } from 'lucide-react';
-import { analyzeReceiptImage, ReceiptProductDraft, hasGroqApiKey, setGroqApiKey } from '../services/groqVisionService';
+import { analyzeReceiptImage, ReceiptProductDraft, hasGroqApiKey, setGroqApiKey } from './groqVisionService';
 
 interface InventoryProps {
   userId: string;
