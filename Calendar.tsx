@@ -4,7 +4,7 @@ import { mockDb } from './mockDb';
 import { syncWeeklyShoppingAndInventory } from './planningSync';
 import { format, addDays, startOfWeek, isSameDay, isSameWeek } from 'date-fns';
 import { es } from 'date-fns/locale';
-import { Loader2, Plus, Trash2, CalendarRange, RotateCcw, Check, X } from 'lucide-react';
+import { Loader2, Plus, Trash2, CalendarRange, RotateCcw } from 'lucide-react';
 
 interface CalendarProps {
   userId: string;
@@ -12,8 +12,6 @@ interface CalendarProps {
   onWeekOffsetChange: (weekOffset: 0 | 1) => void;
 }
 
-
-type MealStatusByDay = Record<string, Record<MealType, boolean>>;
 
 const Calendar: React.FC<CalendarProps> = ({ userId, weekOffset, onWeekOffsetChange }) => {
   const [meals, setMeals] = useState<Meal[]>([]);
@@ -27,7 +25,6 @@ const Calendar: React.FC<CalendarProps> = ({ userId, weekOffset, onWeekOffsetCha
   const [generatingShoppingList, setGeneratingShoppingList] = useState(false);
   const [repeatingCurrentWeek, setRepeatingCurrentWeek] = useState(false);
   const [editingMealId, setEditingMealId] = useState<string | null>(null);
-  const [mealStatusByDay, setMealStatusByDay] = useState<MealStatusByDay>({});
 
   const currentWeekStart = useMemo(() => startOfWeek(now, { weekStartsOn: 1 }), [now]);
   const loadMeals = useCallback(async () => {
@@ -54,29 +51,6 @@ const Calendar: React.FC<CalendarProps> = ({ userId, weekOffset, onWeekOffsetCha
   const viewStartDate = addDays(currentWeekStart, weekOffset * 7);
   const viewWeekKey = format(viewStartDate, 'yyyy-MM-dd');
   const days = Array.from({ length: 7 }, (_, i) => addDays(viewStartDate, i));
-
-  useEffect(() => {
-    const loadMealStatuses = async () => {
-      const statuses = await mockDb.mealStatus.getByWeekKey(userId, viewWeekKey);
-      setMealStatusByDay(statuses);
-    };
-
-    void loadMealStatuses();
-  }, [userId, viewWeekKey]);
-
-  const toggleMealStatus = async (dateStr: string, mealType: MealType) => {
-    const nextStatuses: MealStatusByDay = {
-      ...mealStatusByDay,
-      [dateStr]: {
-        [MealType.LUNCH]: mealStatusByDay[dateStr]?.[MealType.LUNCH] ?? false,
-        [MealType.DINNER]: mealStatusByDay[dateStr]?.[MealType.DINNER] ?? false,
-        [mealType]: !(mealStatusByDay[dateStr]?.[mealType] ?? false),
-      },
-    };
-
-    setMealStatusByDay(nextStatuses);
-    await mockDb.mealStatus.updateByWeekKey(userId, viewWeekKey, nextStatuses);
-  };
 
   const handleSaveMeal = async () => {
     if (!dishName.trim()) return;
@@ -224,21 +198,6 @@ const Calendar: React.FC<CalendarProps> = ({ userId, weekOffset, onWeekOffsetCha
                       className="flex-1 min-w-0 flex items-start justify-between gap-2 bg-orange-50 px-3 py-2 rounded-lg border border-orange-100 cursor-pointer active:scale-[0.98] transition-transform"
                     >
                       <span className="text-sm text-gray-800 font-medium whitespace-normal break-words leading-snug">{lunch.dish_name}</span>
-                      <button
-                        type="button"
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          toggleMealStatus(dateStr, MealType.LUNCH);
-                        }}
-                        className={`h-[22px] w-[22px] rounded-md border flex items-center justify-center transition-colors ${
-                          (mealStatusByDay[dateStr]?.[MealType.LUNCH] ?? false)
-                            ? 'bg-green-50 border-green-200 text-green-600 hover:bg-green-100'
-                            : 'bg-red-50 border-red-200 text-red-600 hover:bg-red-100'
-                        }`}
-                        aria-label="Cambiar estado comida"
-                      >
-                        {(mealStatusByDay[dateStr]?.[MealType.LUNCH] ?? false) ? <Check size={14} /> : <X size={14} />}
-                      </button>
                     </div>
                   ) : (
                     <button
@@ -258,21 +217,6 @@ const Calendar: React.FC<CalendarProps> = ({ userId, weekOffset, onWeekOffsetCha
                       className="flex-1 min-w-0 flex items-start justify-between gap-2 bg-orange-50 px-3 py-2 rounded-lg border border-orange-100 cursor-pointer active:scale-[0.98] transition-transform"
                     >
                       <span className="text-sm text-gray-800 font-medium whitespace-normal break-words leading-snug">{dinner.dish_name}</span>
-                      <button
-                        type="button"
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          toggleMealStatus(dateStr, MealType.DINNER);
-                        }}
-                        className={`h-[22px] w-[22px] rounded-md border flex items-center justify-center transition-colors ${
-                          (mealStatusByDay[dateStr]?.[MealType.DINNER] ?? false)
-                            ? 'bg-green-50 border-green-200 text-green-600 hover:bg-green-100'
-                            : 'bg-red-50 border-red-200 text-red-600 hover:bg-red-100'
-                        }`}
-                        aria-label="Cambiar estado cena"
-                      >
-                        {(mealStatusByDay[dateStr]?.[MealType.DINNER] ?? false) ? <Check size={14} /> : <X size={14} />}
-                      </button>
                     </div>
                   ) : (
                     <button
